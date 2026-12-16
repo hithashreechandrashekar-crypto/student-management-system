@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Student | StudentHub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f2fa;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 { color: #563b91; }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #6846a5;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #6846a5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Add New Student</h1>
+        <p>Enter the student details below.</p>
+        <p th:if="${message}" th:text="${message}"
+   style="color: green; font-weight: bold;"></p>
+
+        <form action="/students/add" method="post">
+
+            <label>Student Name</label>
+            <input type="text" name="name"
+                   placeholder="Enter full name" required>
+
+            <label>USN</label>
+            <input type="text" name="usn"
+                   placeholder="Enter USN" required>
+
+            <label>Email</label>
+            <input type="email" name="email"
+                   placeholder="Enter email" required>
+
+            <label>Department</label>
+            <input type="text" name="department"
+                   placeholder="Enter department" required>
+
+            <button type="submit">Add Student</button>
+
+        </form>
+
+        <a href="/">← Back to Dashboard</a>
+    </div>
+
+</body>
+</html>

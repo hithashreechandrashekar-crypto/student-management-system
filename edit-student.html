@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Student | Student Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #263449;
+        }
+
+        .navbar {
+            background: #1c2d48;
+            color: white;
+            padding: 20px 7%;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #1c2d48;
+        }
+
+        .subtitle {
+            color: #788397;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8e0ea;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #398f9b;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        button, .cancel {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button {
+            background: #398f9b;
+            color: white;
+        }
+
+        .cancel {
+            background: #e9edf3;
+            color: #263449;
+        }
+
+        button:hover {
+            background: #28747e;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        Student Management System
+    </div>
+
+    <div class="container">
+
+        <h2>Edit Student Details</h2>
+        <p class="subtitle">Update the student's information below.</p>
+
+        <form action="/students/update" method="post">
+
+            <input type="hidden" name="id" th:value="${student.id}">
+
+            <label>Student Name</label>
+            <input type="text" name="name"
+                   th:value="${student.name}" required>
+
+            <label>USN</label>
+            <input type="text" name="usn"
+                   th:value="${student.usn}" required>
+
+            <label>Email</label>
+            <input type="email" name="email"
+                   th:value="${student.email}" required>
+
+            <label>Department</label>
+            <input type="text" name="department"
+                   th:value="${student.department}" required>
+
+            <div class="buttons">
+                <button type="submit">Update Student</button>
+                <a href="/" class="cancel">Cancel</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
